@@ -1,0 +1,41 @@
+{
+  "featureNames": [
+    "amount",
+    "isLateNightHour",
+    "distanceFromHomeKm",
+    "isHighVelocity",
+    "isNewMerchant"
+  ],
+  "featureMeans": [
+    59.409774,
+    0.2564,
+    12.4895,
+    0.0616,
+    0.204
+  ],
+  "featureStds": [
+    89.02581039883279,
+    0.4366452106687992,
+    9.559648934453607,
+    0.24042761904573276,
+    0.4029689814365369
+  ],
+  "coefficients": [
+    0.7558233450691121,
+    0.7618054688164323,
+    0.1917848333986893,
+    0.4443556626223373,
+    0.4484613016434554
+  ],
+  "intercept": -0.4875339275807281,
+  "decisionThreshold": 0.5,
+  "trainingMetadata": {
+    "samples": 5000,
+    "fraudRate": 0.1188,
+    "testAccuracy": 0.728,
+    "testPrecision": 0.2703349282296651,
+    "testRecall": 0.7635135135135135,
+    "testRocAuc": 0.8257038799234806,
+    "note": "Trained on fully SYNTHETIC data for teaching purposes only."
+  }
+}

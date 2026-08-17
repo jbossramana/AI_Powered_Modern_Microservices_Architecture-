@@ -1,0 +1,3 @@
+To run the admin task
+
+--job=fix-orders --spring.main.web-application-type=none

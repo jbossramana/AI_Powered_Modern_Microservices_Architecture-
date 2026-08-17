@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: step6d-clean-architecture
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2
+        options:
+          temperature: 0.3
+
+agent:
+  max-iterations: 5
+
+logging:
+  level:
+    org.springframework.ai: INFO

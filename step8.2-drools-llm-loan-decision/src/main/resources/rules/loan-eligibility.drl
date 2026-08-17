@@ -1,0 +1,129 @@
+package com.example.savings.loan
+
+import com.example.savings.loan.LoanApplication;
+import com.example.savings.loan.LoanDecision;
+
+// ============================================================================
+// Loan Eligibility Rules
+// Business rules only. No Java approval/rejection logic.
+// ============================================================================
+
+rule "Reject: fraud flag present"
+    salience 100
+when
+    $app : LoanApplication(hasFraudFlag == true)
+    $dec : LoanDecision(rejected == false)
+then
+    modify($dec) {
+        setRejected(true)
+    };
+    $dec.addReason("Active fraud flag on account");
+end
+
+
+rule "Reject: account too new"
+    salience 100
+when
+    $app : LoanApplication(accountAgeMonths < 6)
+    $dec : LoanDecision(rejected == false)
+then
+    modify($dec) {
+        setRejected(true)
+    };
+    $dec.addReason("Account age is under 6 months (policy minimum)");
+end
+
+
+rule "Reject: excessive missed payments"
+    salience 100
+when
+    $app : LoanApplication(missedPaymentsLast12Months > 2)
+    $dec : LoanDecision(rejected == false)
+then
+    modify($dec) {
+        setRejected(true)
+    };
+    $dec.addReason("More than 2 missed payments in the last 12 months");
+end
+
+
+rule "Reject: amount exceeds policy multiple (Regular)"
+    salience 100
+when
+    $app : LoanApplication(
+        accountType != "Premium",
+        requestedAmount > accountBalance * 5
+    )
+    $dec : LoanDecision(rejected == false)
+then
+    modify($dec) {
+        setRejected(true)
+    };
+    $dec.addReason("Requested amount exceeds 5x account balance (Regular account policy limit)");
+end
+
+
+rule "Reject: amount exceeds policy multiple (Premium)"
+    salience 100
+when
+    $app : LoanApplication(
+        accountType == "Premium",
+        requestedAmount > accountBalance * 10
+    )
+    $dec : LoanDecision(rejected == false)
+then
+    modify($dec) {
+        setRejected(true)
+    };
+    $dec.addReason("Requested amount exceeds 10x account balance (Premium account policy limit)");
+end
+
+
+rule "Approve: Premium preferential rate"
+    salience 50
+when
+    $app : LoanApplication(accountType == "Premium")
+    $dec : LoanDecision(
+        rejected == false,
+        approved == false
+    )
+then
+    modify($dec) {
+        setApproved(true),
+        setInterestRate(5.5)
+    };
+    $dec.addReason("Approved at Premium preferential rate");
+end
+
+
+rule "Approve: standard rate"
+    salience 50
+when
+    $app : LoanApplication(accountType != "Premium")
+    $dec : LoanDecision(
+        rejected == false,
+        approved == false
+    )
+then
+    modify($dec) {
+        setApproved(true),
+        setInterestRate(8.9)
+    };
+    $dec.addReason("Approved at standard rate");
+end
+
+
+rule "Flag for review: large approved amount"
+    salience 10
+when
+    $app : LoanApplication(requestedAmount > 6000)
+    $dec : LoanDecision(
+        approved == true,
+        reviewRequired == false
+    )
+then
+    modify($dec) {
+        setReviewRequired(true)
+    };
+    $dec.addReason("Approved amount exceeds $6,000 -- flagged for manual review before disbursement");
+end

@@ -1,0 +1,12 @@
+Dedicated Vector Databases
+
+These databases are built specifically for vector similarity search.
+
+
+Vector Store			Type																	Strength
+
+Pinecone			Managed vector DB											Fully managed, scalable
+Milvus				Open-source vector DB										Large-scale search
+Weaviate			Vector DB + knowledge graph features				Hybrid search
+Qdrant				Vector DB															Filtering + fast retrieval
+Chroma				Lightweight vector DB										Local development

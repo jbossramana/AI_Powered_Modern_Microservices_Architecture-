@@ -1,0 +1,137 @@
+Here's the full round-trip for the request GET /savings/ask?question=What is the balance of SAV-1001?, 
+shown as the actual JSON crossing each boundary.
+
+Step 1 — Spring AI → LLM (first call)
+======================
+
+When chatClient.prompt().user(question).tools(accountTools).call() runs, Spring AI reflects on 
+AccountTools, turns each @Tool method into a JSON schema, and sends a request shaped roughly 
+like this (Anthropic-style Messages API):
+
+{
+  "model": "claude-sonnet-4-5",
+  "system": "You are a helpful assistant for a savings account application. Use your 
+   available tools when a question needs real account data (like a balance or account type). 
+   Otherwise answer directly.",
+  "messages": [
+    { "role": "user", "content": "What is the balance of SAV-1001?" }
+  ],
+  "tools": [
+    {
+      "name": "getAccountBalance",
+      "description": "Get the current balance of a savings account by its account ID, e.g. SAV-1001.",
+      "input_schema": {
+        "type": "object",
+        "properties": { "accountId": { "type": "string" } },
+        "required": ["accountId"]
+      }
+    },
+    {
+      "name": "getAccountType",
+      "description": "Get the account type (e.g. Regular or Premium) of a savings account by its account ID, 
+       e.g. SAV-1001.",
+      "input_schema": {
+        "type": "object",
+        "properties": { "accountId": { "type": "string" } },
+        "required": ["accountId"]
+      }
+    }
+  ]
+}
+
+
+
+Notice: no account data is in here at all — just the question, the system prompt, and descriptions of 
+what the model is allowed to call.
+
+
+Step 2 — LLM → Spring AI (tool_use response, not an answer yet)
+=========================================
+
+The model reads the question, decides it needs real data, and returns a response that isn't a final 
+answer — it's a request to call a function:
+
+{
+  "id": "msg_01Xyz",
+  "role": "assistant",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01Abc",
+      "name": "getAccountBalance",
+      "input": { "accountId": "SAV-1001" }
+    }
+  ]
+}
+
+
+Step 3 — Spring AI calls your actual Java method
+===============================
+
+Spring AI parses that tool_use block, matches "name": "getAccountBalance" to your 
+@Tool-annotated method, and invokes it directly — no JSON involved here, just a plain Java call:
+
+java
+accountTools.getAccountBalance("SAV-1001")
+// returns: "Account SAV-1001 (Alice Johnson) has a balance of $15000.75"
+
+
+Step 4 — Spring AI → LLM (second call, tool result appended)
+======================================
+
+Spring AI now sends a new request, replaying the full conversation so far, plus the tool's result as 
+a tool_result message:
+
+{
+  "model": "claude-sonnet-4-5",
+  "system": "You are a helpful assistant for a savings account application...",
+  "messages": [
+    { "role": "user", "content": "What is the balance of SAV-1001?" },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "tool_use", "id": "toolu_01Abc", "name": "getAccountBalance", "input": { "accountId": "SAV-1001" } }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Abc",
+          "content": "Account SAV-1001 (Alice Johnson) has a balance of $15000.75"
+        }
+      ]
+    }
+  ],
+  "tools": [ /* same two tool definitions as before */ ]
+}
+
+Step 5 — LLM → Spring AI (final answer)
+=========================
+
+This time stop_reason is "end_turn", not "tool_use" — the model has what it needs and writes a 
+normal text response:
+
+json
+{
+  "id": "msg_02Def",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "content": [
+    { "type": "text", "text": "The balance of account SAV-1001 (Alice Johnson) is $15,000.75." }
+  ]
+}
+
+
+Step 6 — Spring AI → your controller → HTTP client
+=================================
+
+.call().content() extracts that text block, and your controller wraps it:
+
+json
+{
+  "question": "What is the balance of SAV-1001?",
+  "answer": "The balance of account SAV-1001 (Alice Johnson) is $15,000.75."
+}

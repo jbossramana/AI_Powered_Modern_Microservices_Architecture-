@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: step6c-agentic-loop
+
+  ai:
+    openai:
+      api-key: 
+      base-url: https://api.groq.com/openai/v1
+      chat:
+        model:  llama-3.3-70b-versatile 
+        options:
+          temperature: 0.3
+
+agent:
+  max-iterations: 5   # hard safety cap on the loop -- see AgentReasonNode
+
+logging:
+  level:
+    org.springframework.ai: INFO

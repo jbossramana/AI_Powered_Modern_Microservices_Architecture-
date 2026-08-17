@@ -1,0 +1,14 @@
+1. POST  -> localhost:8080/api/users
+{
+    "username": "ramana",
+    "email": "jbossramana@gmail.com"
+}
+
+2. GET -> http://localhost:8080/users/search/findByUsername?username=ramana
+
+
+3. GET -> http://localhost:8080/users/search/findByEmail?email=jbossramana@gmail.com
+
+
+
+4. GET -> http://localhost:8080/users/search/searchByUsername?name=ramana

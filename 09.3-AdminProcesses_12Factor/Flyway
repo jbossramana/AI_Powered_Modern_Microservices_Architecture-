@@ -1,0 +1,47 @@
+What is Flyway?
+
+Flyway is a database migration tool used to manage and version control database schema changes.
+Why Flyway?
+- Avoid manual DB changes
+- Maintain consistency across environments
+- Track history of DB changes
+
+Key Concepts
+1. Migration Scripts (V1, V2...)
+2. Versioning
+3. Schema History Table
+4. Default Location: src/main/resources/db/migration
+
+How Flyway Works
+Start App → Scan migration folder → Check history → Execute new scripts → Update DB
+
+Implementation Steps:
+
+Step 1: Add Dependency
+<dependency>
+  <groupId>org.flywaydb</groupId>
+  <artifactId>flyway-core</artifactId>
+</dependency>
+
+Step 2: Create Migration Folder
+src/main/resources/db/migration
+
+Step 3: Add Script (V1)
+CREATE TABLE users (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ username VARCHAR(255),
+ email VARCHAR(255)
+);
+
+Step 4: Configure application.properties
+spring.jpa.hibernate.ddl-auto=none
+spring.flyway.enabled=true
+
+Step 5: Run Application
+Best Practices
+- Never modify old scripts
+- Always add new versions
+- Use Flyway instead of Hibernate auto DDL
+
+Conclusion
+Flyway ensures controlled, safe, and versioned database evolution.

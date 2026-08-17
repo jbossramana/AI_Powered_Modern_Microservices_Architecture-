@@ -1,0 +1,75 @@
+LangChain4j
+========
+
+In LangChain4j, you typically define an AI service interface (often referred to as an agent).
+
+public interface SupportAgent {
+
+    @SystemMessage("...")
+    String chat(@UserMessage String message);
+}
+
+Then:
+
+SupportAgent agent = AiServices.builder(SupportAgent.class)
+        .chatLanguageModel(model)
+        .tools(orderService)
+        .build();
+
+The interface is the contract, and LangChain4j generates its implementation.
+
+
+
+Spring AI
+======
+
+With Spring AI, you usually don't create a separate agent interface. Instead, you inject a 
+ChatClient (or ChatModel) and build the interaction directly in your service or controller.
+
+For example:
+
+@Service
+public class ChatService {
+
+    private final ChatClient chatClient;
+
+    public ChatService(ChatClient.Builder builder) {
+        this.chatClient = builder.build();
+    }
+
+    public String chat(String message) {
+
+        return chatClient.prompt()
+                .system("""
+                    You are a strict assistant.
+                    If the user asks about order status, use the tool.
+                    """)
+                .user(message)
+                .call()
+                .content();
+    }
+}
+
+Your controller simply calls ChatService.
+
+Tool Calling in Spring AI
+===============
+
+Spring AI also supports tools (function calling). You register them with the ChatClient rather than 
+through an interface.
+
+Conceptually:
+
+chatClient.prompt()
+        .user(message)
+        .tools(orderService)
+        .call();
+        
+Which is better?
+==========
+
+LangChain4j feels more like working with Spring Data repositories or Feign clients—you define an 
+interface and let the framework implement it. It's concise and annotation-driven.
+
+Spring AI feels more like using RestTemplate or WebClient—you write the orchestration code yourself 
+in a service. It's more explicit and flexible.

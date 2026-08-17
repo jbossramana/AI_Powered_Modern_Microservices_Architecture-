@@ -1,0 +1,11 @@
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\AclDemoApplication.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\config\AclConfig.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\config\MethodSecurityConfig.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\config\SecurityConfig.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\controller\DocumentController.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\dto\DocumentRequest.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\dto\ShareRequest.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\exception\GlobalExceptionHandler.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\model\Document.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\repository\DocumentRepository.java
+D:\micro\microlabs\acl-demo\src\main\java\com\example\acldemo\service\DocumentService.java

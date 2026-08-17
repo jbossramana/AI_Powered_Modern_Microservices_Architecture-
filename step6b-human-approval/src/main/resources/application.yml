@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: step6b-human-approval
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2
+        options:
+          temperature: 0.4
+
+approval:
+  withdrawal-threshold: 1000.00   # withdrawals above this amount require human approval
+
+logging:
+  level:
+    org.springframework.ai: INFO

@@ -1,0 +1,71 @@
+
+LLM predicts probabilities for the next token.
+
+Temperature controls the randomness of the model's output.
+
+Low temperature (0.0–0.3):
+More deterministic and predictable.
+Produces consistent answers.
+Best for factual questions, coding, and math.
+
+Medium temperature (0.5–0.8):
+Balanced between creativity and accuracy.
+Suitable for general conversations.
+
+High temperature (0.9–2.0, depending on the model):
+More creative and diverse.
+May generate unexpected or less reliable responses.
+
+========================================================
+Banking chatbot, RAG application, Customer Support
+
+Temperature = 0.1-0.2   Top-p=1.0 (default)
+
+Relationship:
+Temperature changes how strongly the model favors higher-probability words.
+Top-k limits selection to a fixed number of likely words.
+Top-p limits selection to the smallest set of words whose cumulative probability reaches p.
+========================================================
+
+Experiment 1: The "Strict Policy Officer" (Deterministic & Conservative)
+
+Settings: temperature=0.0, topK=3, topP=0.1
+
+Expectation: Run this command 3 times. You will get 100% identical outputs every time—exact 
+wording, zero variation.
+
+curl -X POST "http://localhost:8080/compliance-check?prompt=checkPolicy&temperature=0.0&topK=3&topP=0.1" -H "Content-Type: text/plain" -d "What is the penalty for early withdrawal of a fixed deposit?"
+
+Experiment 2: The "Creative Advisor" (Expressive & Varied)
+
+Settings: temperature=0.9, topK=50, topP=0.95
+
+Expectation: Run this command 3 times. The core facts remain, but the sentence structure, introductory 
+phrases, and formatting will change on every execution.
+
+curl -X POST "http://localhost:8080/compliance-check?prompt=checkPolicy&temperature=0.9&topK=50&topP=0.95" -H "Content-Type: text/plain" -d "What is the penalty for early withdrawal of a fixed deposit?"
+
+Experiment 3: Extreme Creativity / Hallucination Risk
+
+Settings: temperature=1.5, topK=100, topP=0.99
+
+Expectation: High randomness. The model may sound poetic, slightly disorganized, or over-explain 
+simple concepts.
+
+curl -X POST "http://localhost:8080/compliance-check?prompt=checkPolicy&temperature=1.5&topK=100&topP=0.99" -H "Content-Type: text/plain" -d "What is the penalty for early withdrawal of a fixed deposit?"
+
+
+
+Quick Cheat Sheet for Parameter Tuning
+
+Scenario									Temperature					Top-K					Top-P			Why?
+
+Banking Compliance / Audits				0.0							5							0.1		Zero variance; facts must remain static.
+JSON / Structured Output Parsing      0.0 - 0.1                  10                          0.2       Keeps syntax rigid so code parsers don't fail.
+General Chatbot                                0.7                          40                          0.9       Natural, engaging, and human-like balance.
+Wealth Management Brainstorming    0.9						   60							0.95     High variation to suggest diverse strategies.
+
+
+
+
+

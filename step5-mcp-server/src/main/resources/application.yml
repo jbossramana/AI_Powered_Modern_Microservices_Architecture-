@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: step5-mcp-server
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        model: nomic-embed-text
+      # No chat model needed here — this server only does embeddings for RAG.
+      # Chat/routing happens in step5-mcp-client instead.
+
+    mcp:
+      server:
+        name: savings-mcp-server
+        version: 1.0.0
+        protocol: STREAMABLE   # single POST /mcp endpoint, JSON-RPC based
+
+rag:
+  vector-store-path: vector-store.json
+
+logging:
+  level:
+    org.springframework.ai: INFO

@@ -1,0 +1,9 @@
+spring:
+  ai:
+    openai:
+      api-key: 
+      base-url: https://api.groq.com/openai/v1
+      chat:
+        options:
+          model: llama-3.3-70b-versatile     # verify against console.groq.com/docs/models
+          temperature: 0.4

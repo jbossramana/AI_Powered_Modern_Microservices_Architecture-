@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: step6c-agentic-loop
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3:8b
+        options:
+          temperature: 0.3
+
+agent:
+  max-iterations: 5   # hard safety cap on the loop -- see AgentReasonNode
+
+logging:
+  level:
+    org.springframework.ai: INFO

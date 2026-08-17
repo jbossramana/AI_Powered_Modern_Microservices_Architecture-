@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: step5-mcp-client
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2
+        options:
+          temperature: 0.4
+      # No embedding model needed here — embeddings happen server-side,
+      # inside step5-mcp-server's search_knowledge_base tool.
+
+    mcp:
+      client:
+        type: SYNC
+        request-timeout: 30s
+        streamable-http:
+          connections:
+            savings-server:                  # logical name, used in logs
+                url: http://localhost:8081
+                endpoint: /mcp
+
+logging:
+  level:
+    org.springframework.ai: INFO

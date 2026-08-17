@@ -1,0 +1,24 @@
+1. Get All Users
+curl -X GET http://localhost:8080/consumer/user
+
+2. Get User by ID
+curl -X GET http://localhost:8080/user/1
+
+3. Create User
+curl -X POST http://localhost:8080/user ^
+-H "Content-Type: application/json" ^
+-d "{\"name\":\"Rama\",\"age\":30,\"salary\":50000}"
+
+4. Update User
+curl -X PUT http://localhost:8080/user/1 ^
+-H "Content-Type: application/json" ^
+-d "{\"name\":\"Rama Updated\",\"age\":32,\"salary\":60000}"
+
+5. Get Users with Pagination + Sorting
+curl -X GET "http://localhost:8080/user/page?pageNo=0&pageSize=5&sortBy=salary&minSalary=50000"
+
+6. Delete User by ID
+curl -X DELETE http://localhost:8080/user/1
+
+7. Delete All Users
+curl -X DELETE http://localhost:8080/user

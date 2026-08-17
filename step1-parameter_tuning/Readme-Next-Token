@@ -1,0 +1,74 @@
+Suppose the prompt is:
+
+Java is a
+
+The AI model predicts the next token (a word or part of a word) based on probabilities.
+
+Next Token	Probability
+
+programming	40%
+language			25%
+platform			15%
+software			10%
+coffee				5%
+city					5%
+
+Temperature:
+=========
+
+> Temperature = 0.1
+Almost always chooses "programming" (highest probability).
+
+Output:
+
+Java is a programming
+
+> Temperature = 1.0
+
+May choose:
+programming
+language
+platform
+software
+
+The output becomes more varied.
+
+Top-k
+====
+
+Suppose Top-k = 3.
+
+Only these three tokens are considered:
+
+Token			Probability
+
+programming	40%
+language			25%
+platform			15%
+
+The model cannot choose software, coffee, or city because they are outside the top 3.
+
+Top-p (Nucleus Sampling)
+================
+
+Nucleus Sampling  is a text generation technique where the model selects the next token 
+from the smallest set of most probable tokens whose cumulative probability is at least p.
+
+
+Suppose Top-p = 0.80.
+
+Cumulative probabilities:
+
+Token					Probability		Cumulative
+programming			40%					40%
+language					25%					65%
+platform					15%					80%
+software					10%					90%
+
+Since the cumulative probability reaches 0.80 after platform, the model considers only:
+
+programming
+language
+platform
+
+It ignores software, coffee, and city.

@@ -1,0 +1,19 @@
+ollama --version
+
+> Download Qwen3 30B
+   ollama pull qwen3:30b
+   
+> Run Qwen3 30B
+   ollama run qwen3:30b
+   
+> List all models
+   ollama list
+   
+ > List processes
+   ollama ps
+   
+ > Stop a process
+   ollama stop <name>
+ 
+
+

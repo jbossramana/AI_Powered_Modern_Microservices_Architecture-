@@ -1,0 +1,9 @@
+FraudModelConfig 
+  -> @Value("${fraud.model-path}")  private String modelPath;
+          -> classpath:model/fraud_model.json
+  -> Constructs a FraudModel
+  
+FraudDetectionService
+  -> uses FraudModel
+
+

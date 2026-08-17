@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Bank Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-app">
+        <header class="chat-header">
+            <div class="header-info">
+                <div class="bank-icon">$</div>
+                <div>
+                    <h1>Savings Bank Assistant</h1>
+                    <p class="status">● Online</p>
+                </div>
+            </div>
+            <button id="new-conversation-btn" title="Start a new conversation">New chat</button>
+        </header>
+
+        <main id="message-list" class="message-list">
+            <div class="message bot">
+                <div class="bubble">
+                    Hi! I'm your savings bank assistant. Ask me about your account balance,
+                    transaction history, or our savings policies — try something like
+                    <em>"What's the balance of SAV-1001?"</em> or
+                    <em>"What's the interest rate on a Premium account?"</em>
+                </div>
+            </div>
+        </main>
+
+        <div id="typing-indicator" class="typing-indicator" hidden>
+            <span></span><span></span><span></span>
+        </div>
+
+        <footer class="chat-input">
+            <input id="message-input" type="text" placeholder="Type your message..." autocomplete="off" />
+            <button id="send-btn">Send</button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

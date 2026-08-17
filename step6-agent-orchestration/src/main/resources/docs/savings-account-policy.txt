@@ -1,0 +1,14 @@
+Savings Account Policy
+
+Minimum balance requirements: Regular savings accounts must maintain a minimum
+balance of $1,000. Premium savings accounts must maintain a minimum balance of
+$25,000. Falling below the minimum balance results in a maintenance fee of
+$100 per quarter until the balance is restored.
+
+Interest rates: Regular savings accounts earn 3.5% per annum. Premium savings
+accounts earn 4.2% per annum. Interest is calculated daily and credited to the
+account quarterly, at the end of March, June, September, and December.
+
+Account limits: Regular accounts allow up to 6 free withdrawals per month;
+additional withdrawals incur a $5 fee each. Premium accounts have unlimited
+free withdrawals.

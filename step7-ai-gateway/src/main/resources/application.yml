@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: step7-ai-gateway
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2          # default/standard-tier model — overridden per-request for premium-tier keys
+        options:
+          temperature: 0.4
+      embedding:
+        model: nomic-embed-text
+
+    # --- Observability toggles (Spring AI's built-in Micrometer instrumentation) ---
+    # These control whether actual prompt/completion TEXT is attached to spans/logs.
+    # Timings, token counts, and model names are captured automatically regardless of
+    # these flags — they only gate whether the raw conversation content is exported.
+    # SECURITY NOTE: leave these OFF in any environment handling real customer data;
+    # they're turned on here only so the classroom can see full trace content.
+    chat:
+      client:
+        observations:
+          include-input: true
+      observations:
+        include-prompt: true
+        include-completion: true
+    vectorstore:
+      observations:
+        include-query-response: true
+
+rag:
+  vector-store-path: vector-store.json
+
+# --- Actuator: exposes the metrics Spring AI's observability layer records ---
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# --- AI Gateway: demo API keys, tiers, per-key model routing, and rate limits ---
+# In a real system these would come from a database or secrets manager, never
+# hardcoded in application.yml — kept here only for classroom simplicity.
+gateway:
+  api-keys:
+    demo-standard-key:
+      tier: STANDARD
+      model: llama3.2
+      requests-per-minute: 5
+    demo-premium-key:
+      tier: PREMIUM
+      model: llama3.1
+      requests-per-minute: 20
+
+logging:
+  level:
+    org.springframework.ai: INFO

@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: customer-chatbot-demo
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2
+        options:
+          temperature: 0.4
+      embedding:
+        model: nomic-embed-text
+
+chat:
+  memory:
+    max-messages: 20   # how many recent messages MessageWindowChatMemory keeps per conversation
+
+rag:
+  vector-store-path: vector-store.json
+
+logging:
+  level:
+    org.springframework.ai: INFO

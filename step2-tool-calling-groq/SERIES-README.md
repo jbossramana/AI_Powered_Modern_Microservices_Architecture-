@@ -1,0 +1,85 @@
+# Savings Account Assistant — A Step-by-Step Java AI Series
+
+Five progressive Spring Boot projects (Step 5 splits into two), each building
+directly on the last, teaching one concept at a time using a single running
+example: a savings-account assistant. **JDK 21**, **Spring Boot 4.x**,
+**Spring AI 2.0**, local **Ollama** models throughout.
+
+## The path
+
+| # | Project | New concept | Depends on |
+|---|---------|--------------|------------|
+| 1 | `step1-simple-chat` | Plain chat — Spring AI **and** LangChain4j side by side | Ollama only |
+| 2 | `step2-tool-calling` | `@Tool` — the model calls real (simulated) account data | Step 1's Spring AI half |
+| 3 | `step3-agent` | Explicit **routing** — a dedicated LLM call decides TOOL vs DIRECT before anything else happens | Step 2's tools |
+| 4 | `step4-rag` | Real RAG via an embedded vector store; router extended to three-way (TOOL/RAG/DIRECT) | Step 3's router, plus a second Ollama model (embeddings) |
+| 5a | `step5-mcp-server` | Same three capabilities, exposed over MCP instead of as local Spring beans | Step 4's tools/RAG logic |
+| 5b | `step5-mcp-client` | Same router from Step 4, now calling the Step 5a tools remotely | Step 4's router logic + Step 5a running |
+
+Each project is a **complete, standalone, separately downloadable** Maven
+project — you don't need the earlier steps' code to run a later one. The
+progression is about *understanding*, not a shared codebase.
+
+**Important scope note**: only Step 1 shows both Spring AI and LangChain4j.
+From Step 2 onward, the series continues in **Spring AI only** — building a
+fully parallel LangChain4j version of tool-calling, agents, RAG, and MCP
+would roughly double this already-large series, and Spring AI's support for
+all four is what the whole progression is built on.
+
+## Why this order
+
+1. You can't appreciate *why* tool-calling matters until you've seen a plain
+   chat call hit its limits (Step 1 → 2).
+2. You can't appreciate *why* explicit routing matters until you've seen tool
+   registration work "well enough" without it, implicitly, in Step 2 (Step 2 → 3).
+3. RAG is really just a second kind of tool a router can choose — Step 4
+   extends Step 3's exact same pattern from 2 routes to 3, rather than
+   introducing a new paradigm.
+4. MCP doesn't change the *logic* at all — Step 5 takes Step 4's identical
+   router and tool set and simply moves the tools to a different process,
+   proving the routing/agent concept is independent of where the tools live.
+
+## Domain used throughout
+
+A savings-account assistant, with:
+- **Simulated accounts**: `SAV-1001` (Alice Johnson, $15,000.75, Regular),
+  `SAV-1002` (Bob Smith, $250,000.00, Premium), `SAV-1003` (Charlie Lee,
+  $500.25, Regular) — plus a small transaction history per account.
+- **A real knowledge base** (from Step 4 on): two short documents on savings
+  account policy (minimum balances, interest rates) and FAQ (opening/closing
+  an account, debit cards, nominations).
+
+## Prerequisites (all steps)
+
+- JDK 21+
+- Maven
+- **Ollama** installed and running: https://ollama.com
+- Models, pulled as needed per step:
+  ```bash
+  ollama pull llama3.2          # chat — needed from Step 1 on
+  ollama pull nomic-embed-text  # embeddings — needed from Step 4 on
+  ```
+
+## Recommended way to work through this
+
+1. Download and run each project **in order**, reading its own README before
+   starting — each one explains what's new since the last step, plus its own
+   architecture diagram and test commands.
+2. Actually run the `curl` commands in each README — seeing the router's
+   decision and whether a tool call happened (via `org.springframework.ai:
+   DEBUG` logging, mentioned in every step's README) is far more useful than
+   just reading the code.
+3. Steps 1-4 are single downloadable projects. Step 5 is two projects that
+   must run **together** (server on 8081, client on 8082) — start the server
+   first.
+
+## What ties every step together
+
+The single most important idea running through Steps 3-5 is this: **an
+"agent" is not the model calling tools whenever it feels like it — it's a
+deliberate, visible decision (the router) about which capability to use,
+made as its own step.** Step 4 doesn't reinvent that when it adds RAG — it
+just gives the router a third option. Step 5 doesn't reinvent it either — it
+just moves the tools behind a network call. Once you've internalized the
+router pattern from Step 3, Steps 4 and 5 are mostly plumbing around the same
+idea.
